@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A product listed for sale in the marketplace",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "The title of the product" },
+        "description": { "type": "string", "description": "Detailed description of the product" },
+        "price": { "type": "number", "description": "Price in USD" },
+        "category": { "type": "string", "description": "Category ID" },
+        "location": { "type": "string", "description": "Location of the item" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the listing was created" },
+        "images": { "type": "array", "items": { "type": "string" }, "description": "URLs of product images" },
+        "sellerId": { "type": "string", "description": "UID of the seller" },
+        "sellerName": { "type": "string", "description": "Display name of the seller" },
+        "favoritesCount": { "type": "number", "description": "Number of users who favorited this" }
+      },
+      "required": ["title", "price", "category", "sellerId", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Public and private user information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "listingsCount": { "type": "number" },
+        "purchasesCount": { "type": "number" },
+        "favoritesCount": { "type": "number" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "A conversation between two users about a product",
+      "type": "object",
+      "properties": {
+        "participants": { "type": "array", "items": { "type": "string" } },
+        "productId": { "type": "string" },
+        "productTitle": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participants", "productId", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A single message in a chat",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "senderId", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Collection of all products listed for sale"
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile data"
+    },
+    "/chats/{chatId}": {
+      "schema": "Chat",
+      "description": "Conversations between users"
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Messages within a specific chat"
+    }
+  }
+}
